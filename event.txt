@@ -1,0 +1,58 @@
+// Q.1 Create a multi-page react application using react-router-dom with Home, About and Contact pages. For each Route display appropriate UI with validation.
+// (Note: Code in PDF under Slip 1 Q.1 implements LoginForm with onInput/onChange events)
+
+// LoginForm.js
+import React, { useState } from "react";
+
+function LoginForm() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleInput = (e) => {
+    setUsername(e.target.value);
+    console.log("Username:", e.target.value);
+  };
+
+  const handleChange = (e) => {
+    setPassword(e.target.value);
+    console.log("Password:", e.target.value);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Form Submitted");
+    console.log("Username:", username);
+    console.log("Password:", password);
+  };
+
+  return (
+    <div>
+      <h2>Login Form</h2>
+      <form onSubmit={handleSubmit}>
+        <label>Username:</label>
+        <input type="text" value={username} onInput={handleInput} required />
+        <br /><br />
+        <label>Password:</label>
+        <input type="password" value={password} onChange={handleChange} required />
+        <br /><br />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  );
+}
+
+export default LoginForm;
+
+// App.js
+import React from "react";
+import LoginForm from "./LoginForm";
+
+function App() {
+  return (
+    <div>
+      <LoginForm />
+    </div>
+  );
+}
+
+export default App;
